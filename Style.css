@@ -1,0 +1,213 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(45deg, #0a0a0a, #3a4452);
+  overflow-x: hidden;
+}
+
+/* Calculator */
+.container {
+  width: min(95%, 350px);
+  margin: 20px auto;
+  padding: 15px;
+  border: 1px solid #3a4452;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: 0px 3px 15px rgba(113, 115, 118, 0.9);
+}
+
+/* Display */
+input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 12px;
+  margin-bottom: 10px;
+  font-size: clamp(28px, 9vw, 40px);
+  background: transparent;
+  box-shadow: 0px 3px 15px rgba(113, 115, 118, 0.9);
+  color: #ffffff;
+  text-align: right;
+}
+
+input::placeholder {
+  color: #ffffff;
+}
+
+/* Buttons */
+button {
+  width: 60px;
+  height: 60px;
+  margin: 4px;
+  border-radius: 50%;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.equal {
+  background-color: #fb5c14;
+}
+
+.operator {
+  color: #fb5c14;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 20px 10px;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+.footer-content {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+.footer h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.footer p {
+  margin: 7px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.footer a {
+  color: #00aaff;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+  .container {
+    width: 96%;
+    padding: 10px;
+  }
+
+  button {
+    width: 55px;
+    height: 55px;
+    margin: 3px;
+    font-size: 18px;
+  }
+
+  input {
+    font-size: 28px;
+  }
+
+  .footer {
+    padding: 15px 8px;
+  }
+}/* =========================
+   INTERNATIONAL CODER PROFILE
+   ========================= */
+
+.profile {
+    width: min(95%, 500px);
+    margin: 25px auto;
+    padding: 25px 18px;
+    text-align: center;
+    color: white;
+
+    background: rgba(10, 15, 25, 0.9);
+    border: 1px solid #3a4452;
+    border-radius: 20px;
+
+    box-shadow: 0 3px 15px rgba(113, 115, 118, 0.7);
+}
+
+.profile img {
+    width: 150px;
+    height: 150px;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+    border: 4px solid #00aaff;
+
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
+}
+
+.profile h2 {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.profile h3 {
+    color: #00aaff;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.profile p {
+    max-width: 420px;
+    margin: 0 auto 18px;
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skills span {
+    padding: 7px 13px;
+
+    color: #00aaff;
+    border: 1px solid #00aaff;
+    border-radius: 20px;
+
+    font-size: 13px;
+}@media (max-width: 360px) {
+
+    .profile {
+        width: 94%;
+        padding: 20px 12px;
+    }
+
+    .profile img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile h2 {
+        font-size: 23px;
+    }
+
+    .profile h3 {
+        font-size: 15px;
+    }
+
+    .profile p {
+        font-size: 14px;
+    }
+}
