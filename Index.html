@@ -1,93 +1,127 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Calculator - Nv</title>
+    <title>Calculator - Martin Ssemakula</title>
 
     <link rel="stylesheet" href="Style.css">
 </head>
 
 <body>
-  <div class="container"> 
-  <input type="text" placeholder="0" id="box"/>
-  
-  <div>
-  <button class="operator">AC</button> 
-  <button class="operator">DEL</button> 
-  <button class="operator">%</button>
-  <button class="operator">/</button>
-  </div><div>
-  <button>7</button> 
-  <button>8</button> 
-  <button>9</button>
-  <button class="operator">*</button>
-  </div><div>
-  <button>6</button> 
-  <button>5</button> 
-  <button>4</button>
-  <button class="operator">+</button>
-  </div><div>
-  <button>1</button> 
-  <button>2</button> 
-  <button>3</button>
-  <button class="operator">-</button>
-  </div>
-  <div>
-  <button>0</button> 
-  <button>00</button> 
-  <button>.</button>
-  <button class="equal">=</button>
-  </div>
-  </div><section class="profile">
-    <img src="profile.png" alt="Martin Ssemakula">
 
-    <h2>Martin Ssemakula</h2>
-    <h3>Web Developer & Designer</h3>
+    <!-- CALCULATOR -->
+    <main class="calculator-section">
 
-    <p>
-        I am passionate about coding, web design and creating
-        modern, responsive and user-friendly websites.
-    </p>
+        <div class="container">
 
-    <div class="skills">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>Web Design</span>
-    </div>
-</section>
-  <footer class="footer">
-    <div class="footer-content">
-        <h3>Contact Me</h3>
+            <input
+                type="text"
+                placeholder="0"
+                id="box"
+                readonly
+            >
 
-        <p>
-  TikTok:
-  <a href="https://www.tiktok.com/@martinssemak256" target="_blank">
-    @martinssemak256
-  </a>
-</p>
+            <div class="buttons">
+                <button class="operator" data-action="clear">AC</button>
+                <button class="operator" data-action="delete">DEL</button>
+                <button class="operator" data-value="%">%</button>
+                <button class="operator" data-value="/">÷</button>
+
+                <button data-value="7">7</button>
+                <button data-value="8">8</button>
+                <button data-value="9">9</button>
+                <button class="operator" data-value="*">×</button>
+
+                <button data-value="6">6</button>
+                <button data-value="5">5</button>
+                <button data-value="4">4</button>
+                <button class="operator" data-value="+">+</button>
+
+                <button data-value="1">1</button>
+                <button data-value="2">2</button>
+                <button data-value="3">3</button>
+                <button class="operator" data-value="-">−</button>
+
+                <button data-value="0">0</button>
+                <button data-value="00">00</button>
+                <button data-value=".">.</button>
+                <button class="equal" data-action="calculate">=</button>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- PROFILE -->
+    <section class="profile">
+
+        <img src="profile.png" alt="Martin Ssemakula">
+
+        <h2>Martin Ssemakula</h2>
+
+        <h3>Web Developer &amp; Designer</h3>
 
         <p>
-            Email:
-            <a href="mailto:ssemakulamartin34@outlook.com">
-                ssemakulamartin34@outlook.com
-            </a>
+            I am passionate about coding, web design and creating
+            modern, responsive and user-friendly websites.
         </p>
 
-        <p>
-            Email:
-            <a href="mailto:ssemakulamartin34@gmail.com">
-                ssemakulamartin34@gmail.com
-            </a>
-        </p>
+        <div class="skills">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Web Design</span>
+        </div>
 
-        <p>© 2026 Martin256. All Rights Reserved.</p>
-    </div>
-</footer>
-  <script src="./script.js"></script>
-  </body>
-  
-  
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h3>Contact Me</h3>
+
+            <p>
+                TikTok:
+                <a
+                    href="https://www.tiktok.com/@martinssemak256"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    @martinssemak256
+                </a>
+            </p>
+
+            <p>
+                Email:
+                <a href="mailto:ssemakulamartin34@outlook.com">
+                    ssemakulamartin34@outlook.com
+                </a>
+            </p>
+
+            <p>
+                Email:
+                <a href="mailto:ssemakulamartin34@gmail.com">
+                    ssemakulamartin34@gmail.com
+                </a>
+            </p>
+
+            <p>
+                &copy; 2026 Martin256. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
 </html>

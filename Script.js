@@ -1,83 +1,265 @@
-let input = document.getElementById("box");
-let buttons = document.querySelectorAll("button");
+// ==========================================
+// MARTIN SSEMAKULA CALCULATOR
+// ==========================================
 
-let number = "";
+const display = document.getElementById("box");
+const buttons = document.querySelectorAll(".buttons button");
+const profile = document.querySelector(".profile");
 
-function formatNumber(value) {
-    if (value === "") {
-        input.value = "";
+let expression = "";
+let profileShown = false;
+
+
+// ==========================================
+// HIDE PROFILE AT START
+// ==========================================
+
+profile.style.display = "none";
+
+
+// ==========================================
+// SHOW PROFILE AFTER FIRST SELECTION
+// ==========================================
+
+function showProfile() {
+    if (!profileShown) {
+        profileShown = true;
+
+        profile.style.display = "block";
+
+        // Smooth appearance
+        profile.style.opacity = "0";
+        profile.style.transform = "translateY(30px)";
+
+        setTimeout(() => {
+            profile.style.transition =
+                "opacity 0.8s ease, transform 0.8s ease";
+
+            profile.style.opacity = "1";
+            profile.style.transform = "translateY(0)";
+        }, 50);
+    }
+}
+
+
+// ==========================================
+// UPDATE DISPLAY
+// ==========================================
+
+function updateDisplay() {
+    display.value = expression || "0";
+}
+
+
+// ==========================================
+// ADD VALUE
+// ==========================================
+
+function addValue(value) {
+
+    showProfile();
+
+    // Prevent multiple decimal points
+    if (value === ".") {
+
+        const parts = expression.split(/[+\-*/%]/);
+        const currentNumber = parts[parts.length - 1];
+
+        if (currentNumber.includes(".")) {
+            return;
+        }
+
+        if (currentNumber === "") {
+            expression += "0";
+        }
+    }
+
+
+    // Prevent two operators together
+    if ("+-*/%".includes(value)) {
+
+        if (expression === "") {
+
+            if (value === "-") {
+                expression = "-";
+            }
+
+            updateDisplay();
+            return;
+        }
+
+        const lastCharacter = expression.slice(-1);
+
+        if ("+-*/%".includes(lastCharacter)) {
+            expression = expression.slice(0, -1) + value;
+            updateDisplay();
+            return;
+        }
+    }
+
+    expression += value;
+
+    updateDisplay();
+}
+
+
+// ==========================================
+// CLEAR
+// ==========================================
+
+function clearCalculator() {
+    showProfile();
+
+    expression = "";
+    updateDisplay();
+}
+
+
+// ==========================================
+// DELETE
+// ==========================================
+
+function deleteLast() {
+    showProfile();
+
+    expression = expression.slice(0, -1);
+    updateDisplay();
+}
+
+
+// ==========================================
+// CALCULATE
+// ==========================================
+
+function calculate() {
+
+    showProfile();
+
+    if (expression === "") {
         return;
     }
 
-    let parts = value.toString().split(".");
+    try {
 
-    if (!isNaN(parts[0])) {
-        parts[0] = Number(parts[0]).toLocaleString("en-US");
+        let calculation = expression;
+
+        // Convert percentage
+        calculation = calculation.replace(
+            /(\d+(?:\.\d+)?)%/g,
+            "($1/100)"
+        );
+
+        // Security check
+        if (!/^[0-9+\-*/().% ]+$/.test(expression)) {
+            throw new Error("Invalid input");
+        }
+
+        const answer = Function(
+            `"use strict"; return (${calculation})`
+        )();
+
+        if (!Number.isFinite(answer)) {
+            throw new Error("Invalid calculation");
+        }
+
+        expression = String(answer);
+
+        updateDisplay();
+
+    } catch (error) {
+
+        display.value = "Error";
+        expression = "";
+
+        setTimeout(() => {
+            updateDisplay();
+        }, 1200);
     }
-
-    input.value = parts.join(".");
 }
 
-buttons.forEach((btn) => {
 
-    btn.addEventListener("click", (e) => {
+// ==========================================
+// BUTTON EVENTS
+// ==========================================
 
-        let value = e.target.innerHTML;
+buttons.forEach(button => {
 
-        // EQUAL
-        if (value === "=") {
+    button.addEventListener("click", () => {
 
-            try {
-                let expression = number
-                    .replace(/×/g, "*")
-                    .replace(/÷/g, "/");
+        const value = button.dataset.value;
+        const action = button.dataset.action;
 
-                number = eval(expression).toString();
+        // First selection
+        showProfile();
 
-                formatNumber(number);
-
-            } catch {
-                input.value = "Error";
-                number = "";
-            }
+        if (action === "clear") {
+            clearCalculator();
+            return;
         }
 
-        // AC
-        else if (value === "AC") {
-
-            number = "";
-            input.value = "";
+        if (action === "delete") {
+            deleteLast();
+            return;
         }
 
-        // DELETE
-        else if (value === "DEL") {
-
-            number = number.substring(0, number.length - 1);
-            input.value = number;
+        if (action === "calculate") {
+            calculate();
+            return;
         }
 
-        // PERCENT
-        else if (value === "%") {
-
-            try {
-                number = (Number(number) / 100).toString();
-                formatNumber(number);
-            } catch {
-                input.value = "Error";
-                number = "";
-            }
-        }
-
-        // EVERYTHING ELSE
-        else {
-
-            number += value;
-
-            input.value = number;
+        if (value !== undefined) {
+            addValue(value);
         }
 
     });
 
 });
 
-  
+
+// ==========================================
+// KEYBOARD SUPPORT
+// ==========================================
+
+document.addEventListener("keydown", event => {
+
+    const key = event.key;
+
+    if (key >= "0" && key <= "9") {
+        addValue(key);
+    }
+
+    else if (
+        key === "+" ||
+        key === "-" ||
+        key === "*" ||
+        key === "/" ||
+        key === "%"
+    ) {
+        addValue(key);
+    }
+
+    else if (key === ".") {
+        addValue(".");
+    }
+
+    else if (key === "Enter" || key === "=") {
+        event.preventDefault();
+        calculate();
+    }
+
+    else if (key === "Backspace") {
+        deleteLast();
+    }
+
+    else if (key === "Escape") {
+        clearCalculator();
+    }
+
+});
+
+
+// ==========================================
+// START
+// ==========================================
+
+updateDisplay();
